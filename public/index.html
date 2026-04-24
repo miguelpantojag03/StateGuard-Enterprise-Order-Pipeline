@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>State Pattern Workshop | E-Commerce System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- SweetAlert2 for beautiful notifications -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="glass-container">
+        
+        <header class="dashboard-header">
+            <div>
+                <h1>Order Dashboard</h1>
+                <p id="order-id-label">Tracking Order: <span id="display-id">Loading...</span></p>
+                <p id="customer-label">Customer: <strong id="display-customer">...</strong> | Total: $<span id="display-total">0.00</span></p>
+            </div>
+            <button id="btn-reset" class="btn-ghost" onclick="app.promptNewOrder()">➕ Create Custom Order</button>
+        </header>
+
+        <!-- Dynamic Visual State Pipeline -->
+        <div class="pipeline-card">
+            <h2>Lifecycle Status Tracker</h2>
+            <div class="pipeline-track" id="pipeline-track">
+                
+                <div class="step" id="step-PENDING">
+                    <div class="icon">🛒</div>
+                    <div class="label">PENDING</div>
+                </div>
+
+                <div class="line" id="line-1"></div>
+
+                <div class="step" id="step-CONFIRMED">
+                    <div class="icon">💳</div>
+                    <div class="label">CONFIRMED</div>
+                </div>
+
+                <div class="line" id="line-2"></div>
+
+                <div class="step" id="step-SHIPPED">
+                    <div class="icon">📦</div>
+                    <div class="label">SHIPPED</div>
+                </div>
+
+                <div class="line" id="line-3"></div>
+
+                <div class="step" id="step-DELIVERED">
+                    <div class="icon">✅</div>
+                    <div class="label">DELIVERED</div>
+                </div>
+            </div>
+            <div id="cancelled-overlay" class="cancelled-overlay hidden">
+                <h2>❌ ORDER CANCELLED</h2>
+            </div>
+        </div>
+
+        <!-- Action Panel -->
+        <div class="actions-card">
+            <h2>System Actions (Polymorphic Triggers)</h2>
+            <p class="subtitle">Interact with the state machine. Invalid actions will be blocked by the Backend State Context.</p>
+            
+            <div class="button-grid">
+                <button class="btn btn-confirm" onclick="app.dispatchAction('confirm')">Verify Payment (Confirm)</button>
+                <button class="btn btn-ship" onclick="app.dispatchAction('ship')">Hand to Courier (Ship)</button>
+                <button class="btn btn-deliver" onclick="app.dispatchAction('deliver')">Hand to Customer (Deliver)</button>
+                <button class="btn btn-cancel" onclick="app.dispatchAction('cancel')">Abort Process (Cancel)</button>
+            </div>
+        </div>
+        
+        <!-- Live History Log -->
+        <div class="history-card">
+            <h2>Activity Log</h2>
+            <div id="history-log" class="history-content">
+                <div class="log-entry system">[SYSTEM] Ready. Waiting for interactions...</div>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- UI Logic Controller -->
+    <script src="app.js"></script>
+</body>
+</html>
